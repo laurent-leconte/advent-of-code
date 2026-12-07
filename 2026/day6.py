@@ -40,7 +40,7 @@ def part1() -> int:
     print(center, radius)
     return int(center)
 
-def part2() -> int:
+def part2() -> str:
     graph = make_graph(read_input(6))
     angles = []
     for node, edges in graph.items():
@@ -71,8 +71,19 @@ def part2() -> int:
             print("Oops, already in the coordinates:", node, d1, d2, x, y)
         coordinates[node] = (x,y)
         rev_coords[(x,y)] = node
-    print(len(coordinates))
-    return 0
+    # print(len(coordinates))
+    coords1 = coordinates['1']
+    coords2 = coordinates['2']
+    coords3 = coordinates['3']
+    orig1 = (47, 30)
+    orig2 = (29, 59)
+    orig3 = (56, 35)
+    # manually because I'm lazy: x' = 60 - x, y' = 66 - y
+    x, y = coordinates['2026']
+    xx = 60 - x
+    yy = 66 - y
+    return "{},{}".format(str(xx),str(yy))
+
 
 if __name__ == '__main__':
     # print("Part 1:", part1())
